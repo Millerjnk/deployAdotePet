@@ -12,3 +12,4 @@ debugpy==1.8.0
 Faker==37.1.0
 python-dotenv==1.0.1
 dj-database-url==2.1.0
+django-anymail[brevo]

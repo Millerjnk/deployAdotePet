@@ -7,6 +7,9 @@ import dj_database_url
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = Path(__file__).parent.parent.parent.parent
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
 def readSecret(envvarname: str):
     return str(open(os.environ[envvarname], 'rb').read(), encoding='ascii').strip()
 

@@ -62,13 +62,13 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # Configurações de E-mail (Notificações AdotePet)
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
-EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+BREVO_API_KEY = os.getenv('BREVO_API_KEY', '')
 
-if EMAIL_HOST_USER and EMAIL_HOST_PASSWORD:
-    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-    EMAIL_HOST = 'smtp.gmail.com'
-    EMAIL_PORT = 587
-    EMAIL_USE_TLS = True
+if BREVO_API_KEY:
+    EMAIL_BACKEND = 'anymail.backends.brevo.EmailBackend'
+    ANYMAIL = {
+        'BREVO_API_KEY': BREVO_API_KEY,
+    }
     DEFAULT_FROM_EMAIL = f"AdotePet <{EMAIL_HOST_USER}>"
 else:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

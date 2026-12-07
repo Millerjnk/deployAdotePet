@@ -43,7 +43,8 @@ INSTALLED_APPS = [
     # Enable the inner home (home)   
     'apps.pets',
     'apps.adocoes',
-    'apps.usuarios',  
+    'apps.usuarios',
+    'anymail',  
 
 ]
 ALLOWED_HOSTS = ['adotepet.online', 'www.adotepet.online', 'projetosd.local', 'localhost', '127.0.0.1']

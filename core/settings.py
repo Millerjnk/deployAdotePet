@@ -104,3 +104,17 @@ USE_L10N = True
 
 USE_TZ = True
 TIME_ZONE = 'America/Recife'
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'ERROR',
+    },
+}

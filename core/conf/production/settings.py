@@ -114,3 +114,4 @@ DEFAULT_FROM_EMAIL = os.getenv("EMAIL_HOST_USER", "")
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/static/'
 STATICFILES_DIRS = (os.path.join(BASE_DIR, 'apps/static'),)
+WHITENOISE_USE_FINDERS = True

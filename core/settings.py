@@ -18,6 +18,8 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
+    'cloudinary_storage',
+    'cloudinary',
     'django.contrib.staticfiles',
     
     # required by all-auth
@@ -44,11 +46,28 @@ INSTALLED_APPS = [
     'apps.pets',
     'apps.adocoes',
     'apps.usuarios',
-    'anymail',  
-
+    'anymail',
 ]
-ALLOWED_HOSTS = ['adotepet.online', 'www.adotepet.online', 'projetosd.local', 'localhost', '127.0.0.1']
-CSRF_TRUSTED_ORIGINS = ['https://adotepet.online', 'https://www.adotepet.online', 'https://projetosd.local']
+
+CLOUDINARY_STORAGE = {
+    'CLOUD_NAME': os.environ.get('CLOUDINARY_CLOUD_NAME'),
+    'API_KEY': os.environ.get('CLOUDINARY_API_KEY'),
+    'API_SECRET': os.environ.get('CLOUDINARY_API_SECRET'),
+}
+
+if not DEBUG:
+    DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+    STORAGES = {
+        "default": {
+            "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+        },
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }
+
+ALLOWED_HOSTS = ['adotepet.online', 'www.adotepet.online', 'projetosd.local', 'localhost', '127.0.0.1', '.onrender.com']
+CSRF_TRUSTED_ORIGINS = ['https://adotepet.online', 'https://www.adotepet.online', 'https://projetosd.local', 'https://*.onrender.com']
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 USE_X_FORWARDED_HOST = True
 
